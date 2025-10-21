@@ -1,47 +1,78 @@
 import random
-import math
 
-i = 0
+def kullanici_girisi_al():
+    """Kullanıcıdan geçerli bilet sayısı alır."""
+    while True:
+        try:
+            bilet_sayisi = int(input('Bu çekiliş için kaç bilet alacaksın? : '))
+            if bilet_sayisi <= 0:
+                print("Lütfen 0'dan büyük bir sayı girin!")
+                continue
+            if bilet_sayisi > 1000000:
+                print("Maksimum 1.000.000 bilet alabilirsiniz!")
+                continue
+            return bilet_sayisi
+        except ValueError:
+            print("Lütfen geçerli bir sayı girin!")
 
-piyango_bilet_sayisi = int(input('Bu çekiliş için kaç bilet alacaksın ? : '))
-piyango_biletleri = []
+def piyango_bilet_olusturucu(bilet_adet):
+    """Benzersiz piyango biletleri oluşturur."""
+    piyango_biletleri = set()
 
-def piyago_bilet_olusturucu(bilet_adet):
+    while len(piyango_biletleri) < bilet_adet:
+        bilet_numarasi = random.randint(0, 999999)
+        piyango_biletleri.add(bilet_numarasi)
 
+    return list(piyango_biletleri)
 
+def biletleri_goster(biletler):
+    """Satın alınan biletleri ekranda gösterir."""
+    print("\n" + "="*50)
+    print("Senin şanslı biletlerin:")
+    for i, bilet in enumerate(biletler, 1):
+        print(f"  {i}. {bilet:06d}")
+    print("="*50 + "\n")
 
-    bilet_uretici = int(random.randint(000000,999999))
-    piyango_biletleri.append(bilet_uretici)
+def cekilis_yap(piyango_biletleri):
+    """Piyango çekilişini simüle eder."""
+    deneme_sayisi = 0
 
-def show_lucky_tickets():
-    print("Senin şanslı biletlerin", piyango_biletleri)
+    print("Çekiliş başlıyor...\n")
 
+    while True:
+        deneme_sayisi += 1
+        kazanan_bilet = random.randint(0, 999999)
 
+        if kazanan_bilet in piyango_biletleri:
+            print("\n" + "🎉"*25)
+            print(f"KAZANDIN !!!")
+            print(f"Deneme Sayısı: {deneme_sayisi}")
+            print(f"Kazanan Bilet: {kazanan_bilet:06d}")
+            print("🎉"*25 + "\n")
+            break
+        else:
+            print(f"Deneme {deneme_sayisi}: Kazanan bilet {kazanan_bilet:06d} - Eşleşme yok")
 
+def main():
+    """Ana program fonksiyonu."""
+    print("="*50)
+    print("MİLLİ PİYANGO SİMÜLASYONU".center(50))
+    print("="*50 + "\n")
 
+    # Kullanıcıdan bilet sayısını al
+    bilet_sayisi = kullanici_girisi_al()
 
+    # Biletleri oluştur
+    print(f"\n{bilet_sayisi} adet benzersiz bilet oluşturuluyor...")
+    piyango_biletleri = piyango_bilet_olusturucu(bilet_sayisi)
 
-while i < piyango_bilet_sayisi:
-    piyago_bilet_olusturucu(piyango_bilet_sayisi)
-    i += 1
+    # Biletleri göster
+    biletleri_goster(piyango_biletleri)
 
+    # Çekilişi başlat
+    cekilis_yap(piyango_biletleri)
 
-show_lucky_tickets()
-a = 1
+    print("\nProgram sona erdi. İyi şanslar!")
 
-while True:
-
-    şanslı_bilet = random.randint(000000, 999999)
-
-    if şanslı_bilet in piyango_biletleri:
-        print("KAZANDIN !!! - Deneme Sayısı {} | Kazanan Bilet ({}) | Senin Biletlerin ({})".format(a, şanslı_bilet, piyango_biletleri))
-
-
-
-        break
-    else :
-        print("Deneme Sayısı {} | Kazanan Bilet ({}) | Senin Biletlerin ({})".format(a,şanslı_bilet,piyango_biletleri))
-        a += 1
-
-
-
+if __name__ == "__main__":
+    main()
