@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şans Oyunları Gerçeği - Neden Kazanamazsınız?</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Şans Oyunları İllüzyonu</h1>
+            <p>Matematik yalan söylemez: Kasa her zaman kazanır.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="intro">
+            <h2>Neden Boşa Para Harcamamalısınız?</h2>
+            <p>Her hafta milyonlarca insan, hayatlarını değiştirecek bir ikramiye hayaliyle şans oyunlarına para yatırıyor. Ancak istatistiksel gerçekler, bu hayalin gerçekleşme ihtimalinin neredeyse imkansız olduğunu gösteriyor. Bu proje, kazanma ihtimalinizin ne kadar düşük olduğunu size göstermek için hazırlandı.</p>
+        </section>
+
+        <section id="simulation-area">
+            <div class="card">
+                <h2>Simülatör</h2>
+                <p>Aşağıdaki simülasyonu kullanarak şansınızı deneyin. Milli Piyango benzeri bir sistemde (0-999.999 arası sayılar) kazanmanın ne kadar zor olduğunu kendi gözlerinizle görün.</p>
+
+                <div class="controls">
+                    <label for="ticket-count">Her çekilişte kaç bilet alıyorsun?</label>
+                    <input type="number" id="ticket-count" value="1" min="1" max="10000">
+
+                    <label for="ticket-price">Bilet Fiyatı (TL)</label>
+                    <input type="number" id="ticket-price" value="100" min="1">
+
+                    <button id="start-btn" onclick="toggleSimulation()">Simülasyonu Başlat</button>
+                    <button id="reset-btn" onclick="resetSimulation()" disabled>Sıfırla</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h3>Yapılan Çekiliş</h3>
+                        <span id="draw-count">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Geçen Süre (Hafta)</h3>
+                        <span id="years-passed">0 Yıl, 0 Hafta</span>
+                    </div>
+                    <div class="stat-box error">
+                        <h3>Harcanan Para</h3>
+                        <span id="money-spent">0 TL</span>
+                    </div>
+                    <div class="stat-box success">
+                        <h3>Kazanılan İkramiye</h3>
+                        <span id="winnings">0 TL</span>
+                    </div>
+                </div>
+
+                <div id="status-message">Simülasyon bekleniyor...</div>
+                <div id="log-area"></div>
+            </div>
+        </section>
+
+        <section id="math-facts">
+            <h2>Matematiksel Gerçekler</h2>
+            <div class="fact-card">
+                <h3>İhtimal Nedir?</h3>
+                <p>Standart bir piyangoda büyük ikramiyeyi kazanma ihtimaliniz genellikle 10 milyonda 1 ile 100 milyonda 1 arasındadır. Bu, yolda yürürken kafanıza meteor düşme ihtimalinden bile daha düşüktür. Ya da arka arkaya 24 kez yazı tura atıp hepsinin tura gelmesi gibidir.</p>
+            </div>
+            <div class="fact-card">
+                <h3>Paranın Değeri</h3>
+                <p>Şans oyunlarına harcadığınız parayı biriktirip yatırım yapsaydınız, garanti bir kazanç elde ederdiniz. Simülatörde "Harcanan Para" kısmına dikkat edin.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Şans Oyunları Farkındalık Projesi. Bu bir eğitim çalışmasıdır.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
